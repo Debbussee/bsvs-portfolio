@@ -1,269 +1,410 @@
 @import "tailwindcss";
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ==========================================================================
+   Be Still Visual Studio LLC — Single-Theme Blueprint Drafting-Sheet System
+   All text, tables, inputs, and technical labels maintain >= 7:1 WCAG AAA contrast.
+   ========================================================================== */
+
+:root {
+  --table-dark: #0D1116;
+  --blue-well: #0A1630;
+  --blue-input: #0D1D42;
+  --blue-deep: #122855;
+  --blue-mid: #183873;
+  --blue-bright: #1E4387;
+
+  --ink-white: #F0F6FC;
+  --ink-primary: #E7F0F9;
+  --ink-secondary: #D4E4F7;
+  --ink-placeholder: #BDD4F0;
+  --ink-on-light: #0E2148;
+
+  --rule-strong: rgba(231, 240, 249, 0.58);
+  --rule-thin: rgba(231, 240, 249, 0.28);
+  --rule-hair: rgba(231, 240, 249, 0.14);
+
+  --stamp-red: #FF6B5B;
+  --error-bg: #8E1F16;
+  --pass-mint: #A7F3D0;
+  --syntax-amber: #FDE68A;
+  --syntax-cyan: #BAE6FD;
+  --syntax-rose: #FECDD3;
 }
 
-/* ── THEME TOKENS: LIGHT (Architectural Warm Studio) & DARK (Cinematic Obsidian) ── */
-:root,
-html[data-theme="light"] {
-  --bg-canvas: #F4F1EA;
-  --bg-secondary: #EBE6DC;
-  --bg-card: #FAF8F5;
-  --bg-card-hover: #FFFFFF;
-  --bg-nav: rgba(250, 248, 245, 0.88);
-  --bg-nav-scrolled: rgba(250, 248, 245, 0.95);
-  --bg-overlay: rgba(244, 241, 234, 0.94);
-  --bg-code: #FAF8F5;
-
-  --text-primary: #141413;
-  --text-secondary: #4A4843;
-  --text-muted: #78746C;
-  --text-inverse: #FAF8F5;
-
-  --accent-primary: #A65E2E;
-  --accent-secondary: #C87A48;
-  --accent-glow: rgba(166, 94, 46, 0.14);
-  --status-ok: #2D6A4F;
-  --status-rec: #B43E3E;
-
-  --border-subtle: rgba(20, 20, 19, 0.12);
-  --border-strong: rgba(20, 20, 19, 0.25);
-  --border-accent: rgba(166, 94, 46, 0.45);
-  --grid-line: rgba(20, 20, 19, 0.045);
-
-  --card-shadow: 0 16px 40px rgba(20, 20, 19, 0.05), 0 1px 3px rgba(20, 20, 19, 0.04);
-  --card-shadow-hover: 0 24px 56px rgba(20, 20, 19, 0.1), 0 4px 12px rgba(166, 94, 46, 0.08);
-}
-
-html[data-theme="dark"] {
-  --bg-canvas: #060609;
-  --bg-secondary: #0E0E14;
-  --bg-card: rgba(18, 18, 26, 0.78);
-  --bg-card-hover: rgba(26, 26, 38, 0.92);
-  --bg-nav: rgba(12, 12, 18, 0.75);
-  --bg-nav-scrolled: rgba(12, 12, 18, 0.9);
-  --bg-overlay: rgba(6, 6, 9, 0.92);
-  --bg-code: rgba(8, 8, 12, 0.85);
-
-  --text-primary: #F4F4F6;
-  --text-secondary: #B4B4BE;
-  --text-muted: #71717A;
-  --text-inverse: #060609;
-
-  --accent-primary: #38BDF8;
-  --accent-secondary: #F59E0B;
-  --accent-glow: rgba(56, 189, 248, 0.16);
-  --status-ok: #34D399;
-  --status-rec: #F43F5E;
-
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --border-accent: rgba(56, 189, 248, 0.45);
-  --grid-line: rgba(255, 255, 255, 0.03);
-
-  --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --card-shadow-hover: 0 28px 64px rgba(0, 0, 0, 0.75), 0 0 28px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-  background: var(--bg-canvas);
-  transition: background-color 0.35s ease, color 0.35s ease;
-}
-
-body {
-  background: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: var(--font-geist-sans), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  cursor: none;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.35s ease, color 0.35s ease;
-}
-
-@media (hover: none), (pointer: coarse) {
+@layer base {
+  html,
   body {
-    cursor: auto;
+    background-color: var(--table-dark);
+    color: var(--ink-primary);
+    font-family: var(--font-b612), system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  #cursor-dot, #cursor-ring {
-    display: none !important;
+
+  ::selection {
+    background-color: var(--ink-white);
+    color: var(--ink-on-light);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ink-white);
+    outline-offset: 2px;
   }
 }
 
-/* ── ADAPTIVE PRECISION CURSOR ── */
-#cursor-dot {
-  position: fixed;
-  top: 0; left: 0;
-  width: 7px; height: 7px;
-  background: var(--accent-primary);
-  border-radius: 50%;
+.font-sans-bp {
+  font-family: var(--font-b612), system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-bp {
+  font-family: var(--font-b612-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark drafting table cloth subtle weave */
+.drafting-table {
+  background-color: var(--table-dark);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(30, 67, 135, 0.12), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+/* Continuous Prussian-blue cyanotype sheet with uneven coating & fine paper grain */
+.cyanotype-sheet {
+  position: relative;
+  background-color: var(--blue-mid);
+  background-image:
+    radial-gradient(ellipse 90% 45% at 18% 12%, rgba(30, 67, 135, 0.42), transparent 65%),
+    radial-gradient(ellipse 75% 55% at 84% 38%, rgba(14, 34, 74, 0.5), transparent 68%),
+    radial-gradient(ellipse 80% 40% at 32% 76%, rgba(30, 67, 135, 0.3), transparent 65%),
+    linear-gradient(180deg, #142E63 0%, #183873 34%, #153268 68%, #112650 100%);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.72),
+    0 6px 20px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(231, 240, 249, 0.18);
+}
+
+/* Subtle cyanotype coating streaks & micro-speck overlay */
+.cyanotype-sheet::before {
+  content: "";
   pointer-events: none;
-  z-index: 10001;
-  transform: translate(-50%, -50%);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.2;
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      rgba(231, 240, 249, 0.04) 0px,
+      rgba(231, 240, 249, 0.04) 1px,
+      transparent 1px,
+      transparent 19px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(10, 22, 52, 0.08) 0px,
+      rgba(10, 22, 52, 0.08) 1px,
+      transparent 1px,
+      transparent 28px
+    );
 }
 
-#cursor-ring {
-  position: fixed;
-  top: 0; left: 0;
-  width: 38px; height: 38px;
-  border: 1px solid var(--border-strong);
-  background: var(--accent-glow);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 10000;
-  transform: translate(-50%, -50%);
-  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s ease,
-              background 0.35s ease,
-              border-radius 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+/* Inner double-ruled architectural drawing frame */
+.sheet-inner-frame {
+  position: relative;
+  z-index: 2;
+  border: 2px solid var(--rule-strong);
+  box-shadow:
+    inset 0 0 0 4px rgba(18, 40, 85, 0.88),
+    inset 0 0 0 5px var(--rule-thin);
 }
 
-body.cursor-hover #cursor-dot {
-  background: var(--text-primary);
-  transform: translate(-50%, -50%) scale(1.35);
+/* Horizontal blueprint paper fold crease between major sections */
+.fold-crease {
+  position: relative;
+  border-top: 1px solid rgba(10, 20, 48, 0.62);
+  box-shadow: inset 0 1px 0 rgba(231, 240, 249, 0.28);
 }
 
-body.cursor-hover #cursor-ring {
-  width: 58px;
-  height: 58px;
-  border-color: var(--accent-primary);
-  background: var(--accent-glow);
+/* Typography scale: 1 display size + strict 3 body sizes */
+.type-hero {
+  font-family: var(--font-b612), system-ui, sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.15rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--ink-white);
 }
 
-body.cursor-image #cursor-ring {
-  width: 72px;
-  height: 72px;
-  border: 1.5px solid var(--accent-primary);
-  background: var(--accent-glow);
-  backdrop-filter: blur(4px);
-  border-radius: 8px;
+.type-h2 {
+  font-family: var(--font-b612), system-ui, sans-serif;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--ink-white);
 }
 
-/* ── EDITORIAL SERIF HELPER ── */
-.font-editorial {
-  font-family: var(--font-editorial), Georgia, 'Times New Roman', serif;
+.type-h3 {
+  font-family: var(--font-b612), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--ink-white);
 }
 
-/* ── ADAPTIVE CARDS & SURFACES ── */
-.cinematic-glass {
-  background: var(--bg-card);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--card-shadow);
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+.type-body {
+  font-size: 1rem;
+  line-height: 1.62;
+  max-width: 64ch;
+  color: var(--ink-secondary);
 }
 
-.cinematic-glass-interactive {
-  background: var(--bg-card);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--card-shadow);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.type-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
-.cinematic-glass-interactive:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-accent);
-  box-shadow: var(--card-shadow-hover);
-  transform: translateY(-3px);
+.type-note {
+  font-family: var(--font-hand), cursive;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  letter-spacing: 0.01em;
 }
 
-.cinematic-pill {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-  border-radius: 9999px;
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+.type-signature {
+  font-family: var(--font-sig), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  color: var(--ink-white);
 }
 
-.cinematic-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 30px;
-  border-radius: 9999px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+/* Blueprint rules & exhibit wells */
+.rule-b {
+  border-bottom: 1px solid var(--rule-thin);
+}
+.rule-t {
+  border-top: 1px solid var(--rule-thin);
+}
+.rule-all {
+  border: 1px solid var(--rule-thin);
+}
+.rule-strong {
+  border: 1px solid var(--rule-strong);
+}
+.rule-double {
+  border: 1px solid var(--rule-strong);
+  box-shadow:
+    inset 0 0 0 3px rgba(18, 40, 85, 0.72),
+    inset 0 0 0 4px var(--rule-thin);
+}
+
+.exhibit-well {
+  background-color: var(--blue-well);
+  border: 1px solid var(--rule-strong);
+}
+
+/* 45-degree fine-line blueprint hatching */
+.blueprint-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(231, 240, 249, 0.14) 0px,
+    rgba(231, 240, 249, 0.14) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+/* Blueprint drafting grid backdrop for technical panels */
+.blueprint-grid-bg {
+  background-image:
+    linear-gradient(rgba(231, 240, 249, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(231, 240, 249, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Sticky top header */
+#site-header {
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
+  border-bottom: 1px solid var(--rule-thin);
+  background-color: rgba(18, 40, 85, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#site-header.is-scrolled {
+  background-color: rgba(14, 31, 68, 0.97);
+  border-bottom-color: var(--rule-strong);
+}
+
+/* Selectable drafting plate row */
+.plate-row {
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+  border-left: 3px solid transparent;
+}
+
+.plate-row[aria-selected="true"] {
+  border-left-color: var(--ink-white);
+  background-color: rgba(231, 240, 249, 0.11);
+}
+
+/* Blueprint form inputs (>= 7:1 contrast) */
+.bp-input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 2px;
+  background-color: var(--blue-input);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-white);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.bp-input::placeholder {
+  color: var(--ink-placeholder);
+  opacity: 1;
+}
+
+.bp-input:focus {
+  border-color: var(--ink-white);
+  background-color: #0A1736;
+}
+
+/* Blueprint range slider */
+input[type="range"].bp-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(231, 240, 249, 0.42);
+  outline: none;
+}
+
+input[type="range"].bp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--ink-white);
+  border: 2px solid var(--blue-deep);
+  cursor: pointer;
+  transition: transform 160ms ease-out;
+}
+
+input[type="range"].bp-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].bp-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--ink-white);
+  border: 2px solid var(--blue-deep);
   cursor: pointer;
 }
 
-.cinematic-btn-primary {
-  background: var(--text-primary);
-  border: 1px solid var(--text-primary);
-  color: var(--text-inverse);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
-}
-
-.cinematic-btn-primary:hover {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: #FFFFFF;
-  box-shadow: 0 14px 36px var(--accent-glow);
-  transform: translateY(-2px);
-}
-
-.cinematic-btn-secondary {
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  color: var(--text-primary);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-}
-
-.cinematic-btn-secondary:hover {
-  background: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--text-inverse);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-  transform: translateY(-2px);
-}
-
-/* ── ARCHITECTURAL GRAIN & DRAFTING GRID ── */
-.noise::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
+/* Classic rubber-stamp verdict */
+.rubber-stamp {
+  color: var(--stamp-red);
+  border: 2.5px solid var(--stamp-red);
+  background-color: rgba(14, 31, 68, 0.82);
+  box-shadow: inset 0 0 0 2px rgba(255, 107, 91, 0.35);
+  transform: rotate(-7deg);
+  opacity: 0;
   pointer-events: none;
-  z-index: 1;
+  transition: opacity 180ms ease-out, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.arch-grid {
-  background-size: 64px 64px;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+.rubber-stamp.is-stamped {
+  opacity: 0.96;
+  transform: rotate(-7deg) scale(1);
 }
 
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--bg-canvas); }
-::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 9999px; border: 2px solid var(--bg-canvas); }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
-
-/* ── SELECTION ── */
-::selection { background: var(--accent-glow); color: var(--text-primary); }
-
-/* ── TELEMETRY BENCHMARKS — responsive grid ── */
-.telemetry-split-grid {
-  grid-template-columns: 1fr;
+.rubber-stamp.is-pending {
+  transform: rotate(-7deg) scale(1.22);
 }
-@media (min-width: 1024px) {
-  .telemetry-split-grid {
-    grid-template-columns: 3fr 2fr;
+
+@keyframes stampBump {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.sheet-bump {
+  animation: stampBump 160ms ease-out;
+}
+
+/* Blueprint JSON syntax colors (>= 7:1 on #0A1630) */
+.bp-json-key {
+  color: var(--ink-white);
+  font-weight: 700;
+}
+.bp-json-string {
+  color: var(--syntax-cyan);
+}
+.bp-json-number {
+  color: var(--pass-mint);
+  font-weight: 700;
+}
+.bp-json-boolean {
+  color: var(--syntax-amber);
+  font-weight: 700;
+}
+.bp-json-false {
+  color: var(--syntax-rose);
+  font-weight: 700;
+}
+.bp-json-pass {
+  color: var(--pass-mint);
+  font-weight: 700;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--table-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(231, 240, 249, 0.35);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sheet-bump {
+    animation: none !important;
+  }
+  .rubber-stamp {
+    transition: none !important;
   }
 }

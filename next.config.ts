@@ -4,16 +4,15 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: '/thezeromandate',
-        destination: '/thezeromandate/index.html',
+        source: "/thezeromandate/privacy.html",
+        destination: "/thezeromandate/privacy",
       },
       {
-        source: '/thezeromandate/',
-        destination: '/thezeromandate/index.html',
+        source: "/thezeromandate/terms.html",
+        destination: "/thezeromandate/terms",
       },
     ];
   },
 };
 
 export default nextConfig;
-
